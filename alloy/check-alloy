@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ALLOY_VERSION="6.2.0"
+ALLOY_JAR="/tmp/alloy.jar"
+ALLOY_URL="https://github.com/AlloyTools/org.alloytools.alloy/releases/download/v${ALLOY_VERSION}/org.alloytools.alloy.dist.jar"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+# Download Alloy if needed
+if [[ ! -f "$ALLOY_JAR" ]]; then
+  echo "Downloading Alloy ${ALLOY_VERSION}..."
+  curl -sL "$ALLOY_URL" -o "$ALLOY_JAR"
+fi
+
+# Run all checks
+echo "Running Alloy checks..."
+java -jar "$ALLOY_JAR" exec -f -t text -c "*" "$SCRIPT_DIR/confused_deputy_checks.als"
