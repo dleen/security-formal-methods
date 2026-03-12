@@ -192,4 +192,4 @@ The ideal workflow: **use Alloy to explore and find bugs, then use Lean to prove
 - [RFC 8693: OAuth 2.0 Token Exchange](https://datatracker.ietf.org/doc/html/rfc8693) — IETF standard for delegation and impersonation semantics (Section 1.1)
 - [Alloy documentation](https://alloy.readthedocs.io/)
 - [Lean 4 documentation](https://lean-lang.org/lean4/doc/)
-- [OWASP: Confused Deputy](https://owasp.org/www-community/attacks/Confused_Deputy)
+- [CWE-441: Unintended Proxy or Intermediary ('Confused Deputy')](https://cwe.mitre.org/data/definitions/441.html)
